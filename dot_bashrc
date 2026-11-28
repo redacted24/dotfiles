@@ -10,12 +10,37 @@ export EDITOR=nvim
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias rm='rm --preserve-root'
-PS1='[\u@\h \W]\$ '
 
-# Set Prompt
-PROMPT_COMMAND='PS1_CMD1=$(git branch --show-current 2>/dev/null)'; 
+# PROMPT
+# PROMPT_COMMAND='PS1_CMD1=$(git branch --show-current 2>/dev/null)'; 
 # PS1='\[\e[94;1m\]\u@\h\[\e[0m\] \[\e[1m\]»\[\e[0m\] \[\e[96;1m\]\W\[\e[0m\] [\[\e[38;5;213;1m\]${PS1_CMD1}*\[\e[0m\]]\[\e[1m\]\\$\[\e[0m\] '
-PS1='\[\e[96;1m\]\u@\h\[\e[22m\]:\[\e[0m\] \W \[\e[91m\]\\$\[\e[0m\] '
+# PS1='\[\e[96;1m\]\u@\h\[\e[22m\]:\[\e[0m\] \W \[\e[91m\]\\$\[\e[0m\] '
+# PS1='\[\e[96;1m\]\u@\h\[\e[0m\][${PS1_CMD1}]\[\e[96m\]:\[\e[0m\] \W \[\e[91m\]\\$\[\e[0m\]'
+# PS1='\[\e[96;1m\]\u@\h\[\e[22m\]:\[\e[0m\] \W '
+if [ -f "$HOME/.bash-git-prompt/gitprompt.sh" ]; then
+    GIT_PROMPT_ONLY_IN_REPO=0
+    source "$HOME/.bash-git-prompt/gitprompt.sh"
+fi
+# GIT_PROMPT_FETCH_REMOTE_STATUS=0   # uncomment to avoid fetching remote status
+# GIT_PROMPT_IGNORE_SUBMODULES=1 # uncomment to avoid searching for changed files in submodules
+# GIT_PROMPT_WITH_VIRTUAL_ENV=0 # uncomment to avoid setting virtual environment infos for node/python/conda environments
+# GIT_PROMPT_VIRTUAL_ENV_AFTER_PROMPT=1 # uncomment to place virtual environment infos between prompt and git status (instead of left to the prompt)
+
+# GIT_PROMPT_SHOW_UPSTREAM=1 # uncomment to show upstream tracking branch
+# GIT_PROMPT_SHOW_UNTRACKED_FILES=normal # can be no, normal or all; determines counting of untracked files
+
+# GIT_PROMPT_SHOW_CHANGED_FILES_COUNT=0 # uncomment to avoid printing the number of changed files
+
+# GIT_PROMPT_STATUS_COMMAND=gitstatus_pre-1.7.10.sh # uncomment to support Git older than 1.7.10
+PROMPT_DIRTRIM=2
+GIT_PROMPT_START='\[\e[96;2m\]┌─\[\e[22;1;1m\]\u@\h\[\e[22m\]:\[\e[0m\] \w'
+GIT_PROMPT_END='\n\[\e[96;2m\]└─\[\e[22m\]\\$\[\e[0m\] '
+
+# as last entry source the gitprompt script
+# GIT_PROMPT_THEME=Custom # use custom theme specified in file GIT_PROMPT_THEME_FILE (default ~/.git-prompt-colors.sh)
+# GIT_PROMPT_THEME_FILE=~/.git-prompt-colors.sh
+GIT_PROMPT_THEME=Solarized # use theme optimized for solarized color scheme
+source "$HOME/.bash-git-prompt/gitprompt.sh"
     
 # Set fuzzyfinder
 export FZF_DEFAULT_COMMAND="fd . $HOME"
@@ -29,12 +54,10 @@ export PATH="$PATH:/home/qiuyu/.local/bin"
 # RubyGems Export Path
 export GEM_HOME="$(gem env user_gemhome)"
 export PATH="$PATH:$GEM_HOME/bin"
+export PATH="$PATH:$HOME/programs/adr-tools/src"
 
 # RBenv initialization
 eval "$(rbenv init -)"
-
-# GitRepo Dotfiles Sync (Atlassian method)
-alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
 # Replace choo-choo train alias so I can exit it with Ctrl+c
 alias sl='sl -e'
@@ -46,3 +69,6 @@ fi
 if [ ! -f "$SSH_AUTH_SOCK" ]; then
     source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
 fi
+
+# Node Version Manager
+source /usr/share/nvm/init-nvm.sh

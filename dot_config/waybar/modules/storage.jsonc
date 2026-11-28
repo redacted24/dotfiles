@@ -12,7 +12,7 @@
   "memory": {
     "tooltip": false,
     "interval": 15,
-    "format": "󰍛 <span size='11pt'>{used}</span>",
+    "format": "󰍛 <span size='11pt'>{used} GB</span>",
     "states": {
       "warning": 75,
       "critical": 85

@@ -10,6 +10,7 @@ vim.opt.smartindent = true
 
 vim.cmd([[
     filetype indent on
+    filetype plugin on
 ]])
 
 vim.opt.wrap = false
@@ -32,8 +33,19 @@ vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "80"
 
-vim.opt.ruler = false
+vim.opt.ruler = true
 
 vim.g.mapleader = " "
 
+vim.g.netrw_bufsettings = "noma nomod nonu nobl wrap ro nornu"
+
 vim.opt.signcolumn = 'yes'
+
+-- temp markdown override
+vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+    pattern = { "markdown", "*.md" },
+    callback = function()
+        vim.opt_local.wrap = true
+        vim.opt_local.linebreak = true
+    end,
+})
